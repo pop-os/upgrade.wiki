@@ -1,5 +1,3 @@
-# DBus API
-
 When launched in daemon mode (requires root), a new Dbus service will be registered, with the
 following details:
 
