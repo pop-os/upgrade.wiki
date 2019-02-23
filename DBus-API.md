@@ -7,10 +7,11 @@ following details:
 
 ## DBus Methods
 
-- `FetchUpdates (additional_strings: as) -> (updates_available: b, completed: s, total: s)`
+- `FetchUpdates (additional_strings: as, download_only: b) -> (updates_available: b, completed: s, total: s)`
     - Creates a task which will fetch all available updates, including the additional packages.
     - If an update task is already in progress, `completed` and `total` will have non-zero values.
     - If `updates_available` returns `false`, then there are no packages to fetch.
+    - Unless `download_only` is specified as `true`, the packages will also be installed.
 - `RecoveryUpgradeByFile (path: s)`
     - Creates a task which will upgrade the recovery partition via a file ath the `path`.
 - `RecoveryUpgradeByRelease (version: s, arch: s, flags: q) -> (result: u8)`
@@ -33,6 +34,10 @@ following details:
         - `2` will create a oneshot systemd init script.
         - `3` will set up Pop's recovery partition.
         - Any other value will result in an error.
+- `ReleaseRepair ()`
+  - Performs automatic repairs of any issues found which may impact system operation
+    - The `/etc/fstab` file will be corrected if certain mounts are missing or are mounting by the wrong ID
+    - Source lists will also be parsed and corrected if they are missing any critical repositories
 
 ## DBus Signals
 
